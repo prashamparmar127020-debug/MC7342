@@ -1,0 +1,52 @@
+MainActivity-java.txt
+
+package com.st.gridview;
+
+
+
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.widget.GridView;
+
+public class MainActivity extends Activity {
+
+    GridView gridView;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        gridView = findViewById(R.id.gridView);
+
+        ImageAdapter adapter = new ImageAdapter(this);
+
+        gridView.setAdapter(adapter);
+    }
+}
+
+
+activity_main-xml.txt
+
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <GridView xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/gridView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:numColumns="2"
+        android:verticalSpacing="30dp"
+        android:horizontalSpacing="30dp"
+        android:padding="20dp"
+        android:stretchMode="columnWidth" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
